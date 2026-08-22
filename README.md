@@ -108,6 +108,14 @@ This is an open-source project for the community. If you use it, I would love to
 - **Interesting use cases:** Have you come up with a creative way of using or improving the task observer?
 - **Integrations with other systems:** One user told me that they connected task observer to Obsidian. Do you have a similar story?
 
+If you're opening a PR that touches `SKILL.md` or `references/`, you can check it locally before pushing:
+
+```bash
+python3 scripts/validate_skill_bundle.py
+```
+
+It confirms every reference file `SKILL.md` mentions still exists, that every file in `references/` is actually mentioned (so it isn't dead weight the skill never loads), and that internal links across `SKILL.md`, `README.md`, `USER-GUIDE.md`, and `references/*.md` resolve. The same check runs automatically in CI on pull requests that touch those files.
+
 ## License
 
 This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
