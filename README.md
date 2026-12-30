@@ -165,6 +165,14 @@ This is an open-source project for the community. If you use it, I would love to
 
 There is no donation button: the project is free and community-driven, and the help it needs is reach. If you know someone who would benefit from Task Observer, tell them; if you have an audience, tell them; if you know someone who has one, tell them. Public recommendations go into the Recommended by and Listed in sections below. The whole story is in [SUPPORT.md](SUPPORT.md).
 
+If you're opening a PR that touches `SKILL.md` or `references/`, you can check it locally before pushing:
+
+```bash
+python3 scripts/validate_skill_bundle.py
+```
+
+It confirms every reference file `SKILL.md` mentions still exists, that every file in `references/` is actually mentioned (so it isn't dead weight the skill never loads), and that internal links across `SKILL.md`, `README.md`, `USER-GUIDE.md`, and `references/*.md` resolve. The same check runs automatically in CI on pull requests that touch those files.
+
 ## License
 
 This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). [LICENSE](./LICENSE) is the full, unmodified legal code as Creative Commons publishes it; the link above is the human-readable summary.

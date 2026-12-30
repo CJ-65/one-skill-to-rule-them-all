@@ -1,0 +1,28 @@
+name: Validate skill bundle
+
+on:
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "references/**"
+      - "README.md"
+      - "USER-GUIDE.md"
+      - "scripts/validate_skill_bundle.py"
+      - ".github/workflows/validate-skill.yml"
+  push:
+    branches: [main]
+    paths:
+      - "SKILL.md"
+      - "references/**"
+      - "README.md"
+      - "USER-GUIDE.md"
+      - "scripts/validate_skill_bundle.py"
+      - ".github/workflows/validate-skill.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate SKILL.md, references/, and doc links stay in sync
+        run: python3 scripts/validate_skill_bundle.py
